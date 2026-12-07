@@ -15,8 +15,7 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.jboss</groupId>
@@ -25,7 +24,7 @@
     </parent>
     <groupId>org.wildfly.cloud</groupId>
     <artifactId>wildfly-cloud-galleon-pack-parent</artifactId>
-    <version>9.2.4.Final-SNAPSHOT</version>
+    <version>9.2.4.Final</version>
     <packaging>pom</packaging>
     <name>WildFly Galleon feature-pack for Cloud parent</name>
   
@@ -261,6 +260,6 @@
         <connection>scm:git:${wildfly.repo.scm.connection}</connection>
         <developerConnection>scm:git:${wildfly.repo.scm.connection}</developerConnection>
         <url>${wildfly.repo.scm.url}</url>
-        <tag>HEAD</tag>
+        <tag>9.2.4.Final</tag>
     </scm>
 </project>

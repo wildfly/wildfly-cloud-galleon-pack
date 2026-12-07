@@ -15,13 +15,12 @@
     See the License for the specific language governing permissions and
     limitations under the License.
 -->
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.wildfly.cloud</groupId>
         <artifactId>wildfly-cloud-galleon-pack-parent</artifactId>
-        <version>9.2.4.Final-SNAPSHOT</version>
+        <version>9.2.4.Final</version>
     </parent>
     <artifactId>wildfly-cloud-galleon-pack-common</artifactId>
     <packaging>pom</packaging>
@@ -40,8 +39,8 @@
                         <configuration>
                             <target>
                                 <exec executable="./install-cekit-modules.sh" failonerror="true">
-                                    <env key="WILDFLY_CEKIT_TAG" value="${wildfly.cekit.modules.tag}"/>
-                                    <env key="WILDFLY_CEKIT_FORK" value="${wildfly.cekit.modules.fork}"/>
+                                    <env key="WILDFLY_CEKIT_TAG" value="${wildfly.cekit.modules.tag}" />
+                                    <env key="WILDFLY_CEKIT_FORK" value="${wildfly.cekit.modules.fork}" />
                                 </exec>
                             </target>
                         </configuration>

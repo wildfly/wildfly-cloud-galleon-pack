@@ -22,7 +22,7 @@
     <parent>
         <groupId>org.wildfly.cloud</groupId>
         <artifactId>wildfly-cloud-galleon-pack-testsuite-parent</artifactId>
-        <version>9.2.4.Final-SNAPSHOT</version>
+        <version>9.2.4.Final</version>
     </parent>
     <artifactId>wildfly-cloud-galleon-pack-basic-testsuite</artifactId>
     <name>WildFly cloud feature-pack basic testsuite</name>
@@ -246,7 +246,7 @@
                 <configuration>
                     <failIfNoTests>false</failIfNoTests>
                     <redirectTestOutputToFile>${testLogToFile}</redirectTestOutputToFile>
-                    <systemPropertyVariables >
+                    <systemPropertyVariables>
                         <management.address>${management.address}</management.address>
                     </systemPropertyVariables>
                 </configuration>
@@ -258,7 +258,7 @@
                         </goals>
                         <phase>test</phase>
                         <configuration>
-                            <systemPropertyVariables >
+                            <systemPropertyVariables>
                                 <jboss.home>${basedir}/target/server</jboss.home>
                                 <test.excluded.paths>${test.excluded.paths.bootable}</test.excluded.paths>
                                 <test.expected.paths>${test.excluded.paths.scripts}</test.expected.paths>
