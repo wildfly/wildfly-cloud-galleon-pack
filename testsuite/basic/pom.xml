@@ -32,6 +32,7 @@
       <test.exclude.package.scripts>org.wildfly.cloud.launch.scripts</test.exclude.package.scripts>
       <test.excluded.paths.bootable>modules/system/layers/base/org/wildfly/cloud</test.excluded.paths.bootable>
       <test.excluded.paths.scripts>bin/launch,bin/openshift-launch.sh,bin/jboss-cli.sh</test.excluded.paths.scripts>
+      <skip.preview.tests>false</skip.preview.tests>
     </properties>
     <dependencies>
         <dependency>
@@ -271,6 +272,7 @@
                         </goals>
                         <phase>test</phase>
                         <configuration>
+                          <skip>${skip.preview.tests}</skip>
                           <reportNameSuffix>preview</reportNameSuffix>
                             <systemPropertyVariables>
                                 <jboss.home>${basedir}/target/preview-server</jboss.home>
@@ -284,6 +286,7 @@
                         </goals>
                         <phase>test</phase>
                         <configuration>
+                            <skip>${skip.preview.tests}</skip>
                             <systemPropertyVariables>
                                 <jboss.home>${basedir}/target/preview-server-legacy</jboss.home>
                             </systemPropertyVariables>
@@ -317,6 +320,7 @@
                         </goals>
                         <phase>test</phase>
                         <configuration>
+                          <skip>${skip.preview.tests}</skip>
                           <reportNameSuffix>preview-bootable</reportNameSuffix>
                             <systemPropertyVariables>
                                 <wildfly.bootable.jar>true</wildfly.bootable.jar>
@@ -333,4 +337,27 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <id>jdk-lt-21</id>
+            <activation>
+                <jdk>[1,21)</jdk>
+            </activation>
+            <properties>
+                <skip.preview.tests>true</skip.preview.tests>
+            </properties>
+        </profile>
+        <!-- Override: -Dforce.preview.tests forces preview tests to run regardless of JDK version -->
+        <profile>
+            <id>force-preview-tests</id>
+            <activation>
+                <property>
+                    <name>force.preview.tests</name>
+                </property>
+            </activation>
+            <properties>
+                <skip.preview.tests>false</skip.preview.tests>
+            </properties>
+        </profile>
+    </profiles>
 </project>
