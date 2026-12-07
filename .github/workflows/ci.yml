@@ -30,7 +30,7 @@ jobs:
           cache: 'maven'
           distribution: 'temurin'
       - name: Build and Test on ${{ matrix.java }}
-        run: mvn clean install
+        run: mvn clean install -Dforce.preview.tests=true
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
