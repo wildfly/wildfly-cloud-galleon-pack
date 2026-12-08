@@ -12,3 +12,6 @@ First, make sure you don't have pending changes in your main branch.
 * Open PR. When green merge.
 * `git pull --rebase upstream main`
 * `bash ./release.sh -d <next SNAPSHOT> -r <X.X.X.Final>`
+* Update pom.xml `wildfly.cekit.modules.tag` with `main`.
+* Commit changes.
+* `git push upstream main`
